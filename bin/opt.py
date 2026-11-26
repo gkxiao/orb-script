@@ -115,7 +115,7 @@ else:
 
 # 设置计算器
 device = "cpu"
-orbff = pretrained.orb_v3_conservative_inf_omat(
+orbff = pretrained.orb_v3_conservative_inf_omol(
     device=device,
     precision="float32-high",
 )
@@ -125,7 +125,7 @@ atoms.calc = calc
 # 优化
 print("Starting geometry optimization...")
 dyn = BFGS(atoms)
-dyn.run(fmax=0.05)
+dyn.run(fmax=0.02)
 
 # 计算最终能量
 final_energy = atoms.get_potential_energy()
